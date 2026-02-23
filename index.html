@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد الذكاء الاصطناعي</title>
+    <!-- إضافة خطوط جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-container {
+            width: 90%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+            max-height: 700px;
+        }
+
+        /* رأس الموقع */
+        .chat-header {
+            background: white;
+            padding: 20px 30px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-icon i {
+            font-size: 24px;
+            color: white;
+        }
+
+        .header-text h1 {
+            font-size: 24px;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .header-text p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* منطقة عرض المحادثة */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .user-message .message-avatar {
+            background: #667eea;
+        }
+
+        .ai-message .message-avatar {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .message-avatar i {
+            color: white;
+            font-size: 20px;
+        }
+
+        .message-content {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 70%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            font-size: 15px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .ai-message .message-content {
+            background: #e9ecef;
+        }
+
+        .user-message {
+            flex-direction: row-reverse;
+        }
+
+        .user-message .message-content {
+            background: #667eea;
+            color: white;
+        }
+
+        /* تلميح كتابة الـ AI */
+        .typing-indicator {
+            background: #e9ecef;
+            padding: 12px 18px;
+            border-radius: 18px;
+            display: inline-flex;
+            gap: 5px;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: #666;
+            border-radius: 50%;
+            display: inline-block;
+            animation: typing 1s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        /* منطقة إدخال النص */
+        .chat-input {
+            background: white;
+            padding: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        textarea {
+            flex: 1;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 12px 18px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 15px;
+            resize: none;
+            max-height: 120px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #667eea;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .send-btn i {
+            font-size: 20px;
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* رسالة الترحيب */
+        .welcome-message {
+            text-align: center;
+            margin: 40px 0;
+            color: #666;
+        }
+
+        .welcome-message i {
+            font-size: 50px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .welcome-message h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .welcome-message p {
+            font-size: 16px;
+        }
+
+        /* إخفاء رسالة الترحيب عند بدء المحادثة */
+        .welcome-message.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <!-- رأس الموقع -->
+        <div class="chat-header">
+            <div class="header-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="header-text">
+                <h1>مساعد الذكاء الاصطناعي</h1>
+                <p>Powered by OpenAI | متاح 24/7</p>
+            </div>
+        </div>
+
+        <!-- منطقة عرض المحادثة -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message" id="welcomeMessage">
+                <i class="fas fa-comment-dots"></i>
+                <h2>مرحباً بك في مساعد الذكاء الاصطناعي!</h2>
+                <p>أنا هنا لمساعدتك في أي استفسار. اكتب سؤالك وسأبذل قصارى جهدي للإجابة عليه.</p>
+            </div>
+        </div>
+
+        <!-- منطقة الإدخال -->
+        <div class="chat-input">
+            <div class="input-container">
+                <textarea id="userInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
+                <button class="send-btn" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+
+        // متغيرات للتحكم في حالة الإدخال
+        let isProcessing = false;
+
+        // إضافة رسالة جديدة للمستخدم
+        function addUserMessage(message) {
+            // إخفاء رسالة الترحيب إذا كانت موجودة
+            if (!welcomeMessage.classList.contains('hidden')) {
+                welcomeMessage.classList.add('hidden');
+            }
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user-message';
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="message-content">
+                    ${message}
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        // إضافة رسالة من الذكاء الاصطناعي
+        function addAIMessage(message, isTyping = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ai-message';
+            
+            if (isTyping) {
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="typing-indicator">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        ${message}
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            scrollToBottom();
+            return messageDiv;
+        }
+
+        // التمرير للأسفل
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // تعديل ارتفاع textarea تلقائياً
+        userInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // محاكاة رد من الذكاء الاصطناعي (سيتم استبداله بـ OpenAI API لاحقاً)
+        async function simulateAIResponse(userMessage) {
+            // إظهار مؤشر الكتابة
+            const typingMessage = addAIMessage('', true);
+            
+            // تأخير لمحاكاة وقت معالجة الذكاء الاصطناعي
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            // إزالة مؤشر الكتابة
+            typingMessage.remove();
+            
+            // إنشاء رد تلقائي (هذا هو الجزء الذي ستستبدله بـ OpenAI API)
+            const responses = [
+                "شكراً على سؤالك! هذا رابط تجريبي. عندما تربطه مع OpenAI API، سأتمكن من الإجابة بشكل دقيق على استفساراتك.",
+                "أنا مساعد ذكي قيد التطوير. بمجرد ربطي بـ OpenAI، سأصبح قادراً على مساعدتك بشكل أفضل.",
+                "هذه واجهة تجريبية. يمكنك تعديل الكود لربطها مع OpenAI API والحصول على ردود حقيقية.",
+                "مرحباً! أنا هنا لمساعدتك. في النسخة النهائية، سأستخدم تقنية OpenAI المتطورة للإجابة على أسئلتك."
+            ];
+            
+            // اختيار رد عشوائي
+            const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+            
+            // إضافة الرسالة
+            addAIMessage(randomResponse);
+        }
+
+        // معالجة إرسال الرسالة
+        async function handleSendMessage() {
+            const message = userInput.value.trim();
+            
+            if (message === '' || isProcessing) return;
+            
+            // تعطيل المدخلات أثناء المعالجة
+            isProcessing = true;
+            sendBtn.disabled = true;
+            userInput.disabled = true;
+            
+            // إضافة رسالة المستخدم
+            addUserMessage(message);
+            
+            // مسح حقل الإدخال وإعادة حجمه
+            userInput.value = '';
+            userInput.style.height = 'auto';
+            
+            // محاكاة رد الذكاء الاصطناعي (هنا ستستدعي OpenAI API لاحقاً)
+            await simulateAIResponse(message);
+            
+            // إعادة تفعيل المدخلات
+            isProcessing = false;
+            sendBtn.disabled = false;
+            userInput.disabled = false;
+            userInput.focus();
+        }
+
+        // أحداث الإرسال
+        sendBtn.addEventListener('click', handleSendMessage);
+        
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSendMessage();
+            }
+        });
+
+        // تفعيل خاصية الإرسال بالسحب (للجوال)
+        userInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
